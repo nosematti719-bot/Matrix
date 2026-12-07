@@ -27,6 +27,8 @@ public class MatrixNet {
                 StatePacket::encode, StatePacket::decode, StatePacket::handle);
         CHANNEL.registerMessage(1, AbilityPacket.class,
                 AbilityPacket::encode, AbilityPacket::decode, AbilityPacket::handle);
+        CHANNEL.registerMessage(2, DomainPacket.class,
+                DomainPacket::encode, DomainPacket::decode, DomainPacket::handle);
     }
 
     /** Manda o estado atual para todos os jogadores. */
@@ -104,4 +106,42 @@ public class MatrixNet {
             ctx.get().setPacketHandled(true);
         }
     }
-}
+
+    // ---- servidor -> clientes: início da expansão de domínio ----
+    public static class DomainPacket {
+        public final double x;
+        public final double y;
+        public final double z;
+        public final int ticks;
+
+        public DomainPacket(double x, double y, double z, int ticks) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.ticks = ticks;
+        }
+
+        public static void encode(DomainPacket p, FriendlyByteBuf buf) {
+            buf.writeDouble(p.x);
+            buf.writeDouble(p.y);
+            buf.writeDouble(p.z);
+            buf.writeInt(p.ticks);
+        }
+
+        public static DomainPacket decode(FriendlyByteBuf buf) {
+            return new DomainPacket(buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readInt());
+        }
+
+        public static void handle(DomainPacket p, Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> {
+                MatrixFlags.domainX = p.x;
+                MatrixFlags.domainY = p.y;
+                MatrixFlags.domainZ = p.z;
+                MatrixFlags.domainMs = p.ticks * 50L;
+                MatrixFlags.domainStart = System.currentTimeMillis();
+                MatrixFlags.domainOn = true;
+            });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+        }
