@@ -21,9 +21,10 @@ public class MatrixNet {
                 StatePacket::encode, StatePacket::decode, StatePacket::handle);
     }
 
-    /** Liga ou desliga a Matrix no servidor e avisa todos os jogadores. */
+    /** Liga ou desliga a Matrix (e a parada de tempo) no servidor e avisa todos os jogadores. */
     public static void setActive(boolean on) {
         MatrixFlags.serverActive = on;
+        TimeStop.apply(on);
         CHANNEL.send(PacketDistributor.ALL.noArg(), new StatePacket(on));
     }
 
@@ -43,7 +44,10 @@ public class MatrixNet {
         }
 
         public static void handle(StatePacket p, Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> MatrixFlags.clientActive = p.active);
+            ctx.get().enqueueWork(() -> {
+                MatrixFlags.clientActive = p.active;
+                MatrixFlags.changedAt = System.currentTimeMillis();
+            });
             ctx.get().setPacketHandled(true);
         }
     }
