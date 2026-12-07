@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffects;
 /** As habilidades da roda. A ordem aqui é a ordem na roda. */
 public class Abilities {
     public static final String[] NAMES = {
-            "ZA WARUDO", "Matrix", "Voar", "Velocidade", "Super salto", "Visao noturna"
+            "ZA WARUDO", "Matrix", "Voar", "Velocidade", "Dominio Slash", "Visao noturna"
     };
 
     private Abilities() {}
@@ -22,11 +22,7 @@ public class Abilities {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 4));
                 msg(p, "Velocidade por 60 segundos.");
             }
-            case 4 -> {
-                p.addEffect(new MobEffectInstance(MobEffects.JUMP, 1200, 5));
-                p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1200, 0));
-                msg(p, "Super salto por 60 segundos.");
-            }
+            case 4 -> Domain.start(p);
             case 5 -> {
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 6000, 0));
                 msg(p, "Visao noturna por 5 minutos.");
