@@ -29,6 +29,7 @@ public class MatrixNet {
                 AbilityPacket::encode, AbilityPacket::decode, AbilityPacket::handle);
         CHANNEL.registerMessage(2, DomainPacket.class,
                 DomainPacket::encode, DomainPacket::decode, DomainPacket::handle);
+        Kamehameha.register();
     }
 
     /** Manda o estado atual para todos os jogadores. */
@@ -144,4 +145,4 @@ public class MatrixNet {
             ctx.get().setPacketHandled(true);
         }
     }
-        }
+}
