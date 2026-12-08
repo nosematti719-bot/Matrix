@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffects;
 /** As habilidades da roda. A ordem aqui é a ordem na roda. */
 public class Abilities {
     public static final String[] NAMES = {
-            "ZA WARUDO", "Matrix", "Voar", "Velocidade", "Dominio Slash", "Visao noturna"
+            "ZA WARUDO", "Matrix", "Voar", "Kamehameha", "Dominio Slash", "Visao noturna"
     };
 
     private Abilities() {}
@@ -18,10 +18,7 @@ public class Abilities {
             case 0 -> MatrixNet.setStop(!MatrixFlags.serverStop);
             case 1 -> MatrixNet.setActive(!MatrixFlags.serverActive);
             case 2 -> toggleFly(p);
-            case 3 -> {
-                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 4));
-                msg(p, "Velocidade por 60 segundos.");
-            }
+            case 3 -> Kamehameha.start(p);
             case 4 -> Domain.start(p);
             case 5 -> {
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 6000, 0));
